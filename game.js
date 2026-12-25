@@ -1055,6 +1055,7 @@
   });
 
   // Boot
+  btnSound.textContent = SFX.muted ? '🔇' : '🔊';
   showMenu();
   requestAnimationFrame(loop);
 })();
