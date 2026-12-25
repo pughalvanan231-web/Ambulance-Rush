@@ -42,23 +42,23 @@
       </div>
 
       <div class="hud-right">
-        <button class="hud-btn" id="btn-sound" title="Toggle Sound">🔊</button>
-        <button class="hud-btn" id="btn-levels" title="Level Select">🗺️ Levels</button>
-        <button class="hud-btn btn-restart" id="btn-restart" title="Restart Level (R)">↻ Restart</button>
+        <button class="hud-btn" id="btn-sound" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+        <button class="hud-btn" id="btn-levels" title="Level Select (Esc)" aria-label="Open Level Select">🗺️ Levels</button>
+        <button class="hud-btn btn-restart" id="btn-restart" title="Restart Level (R)" aria-label="Restart Current Level">↻ Restart</button>
       </div>
     </header>
 
     <!-- Main Single-Screen 2D Canvas Stage -->
     <main id="stage-wrap">
-      <canvas id="game-canvas" width="1000" height="620"></canvas>
+      <canvas id="game-canvas" width="1000" height="620" aria-label="Ambulance Rush game arena"></canvas>
 
       <!-- Objective Banner -->
-      <div id="objective-banner" class="hidden">
+      <div id="objective-banner" class="hidden" role="status" aria-live="polite">
         <span id="objective-text">Reach the Emergency Site!</span>
       </div>
 
       <!-- Tutorial / Hint Toast -->
-      <div id="tutorial-toast" class="hidden">
+      <div id="tutorial-toast" class="hidden" role="status" aria-live="polite">
         <div class="toast-icon">💡</div>
         <div id="tutorial-text">Use WASD or Arrow Keys to drive.</div>
       </div>
