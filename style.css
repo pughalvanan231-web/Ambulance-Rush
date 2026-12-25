@@ -444,6 +444,18 @@ kbd {
   background: #334155;
 }
 
+.career-pill {
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #38bdf8;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+}
+
 /* Result Card */
 .pause-card {
   max-width: 360px;
