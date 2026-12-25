@@ -999,6 +999,15 @@
       SFX.playClick();
       showMenu();
     }
+    if (e.code === 'Enter' && (state === 'win' || state === 'lose')) {
+      e.preventDefault();
+      SFX.playClick();
+      if (state === 'win' && currentLevelIdx < LEVELS.length - 1) {
+        startLevel(currentLevelIdx + 1);
+      } else {
+        startLevel(currentLevelIdx);
+      }
+    }
   });
 
   window.addEventListener('keyup', (e) => {
