@@ -1014,6 +1014,12 @@
     keys[e.code] = false;
   });
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state === 'playing') {
+      togglePause();
+    }
+  });
+
   function updatePointer(e) {
     const rect = canvas.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
