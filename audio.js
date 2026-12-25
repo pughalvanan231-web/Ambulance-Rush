@@ -81,6 +81,7 @@ class SoundFX {
     setTimeout(() => this.playTone(783.99, 0.2, 'triangle', 0.18), 180);
   }
 
+  /** Plays a celebratory arpeggio on level completion. */
   playWin() {
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((n, i) => {
@@ -88,6 +89,7 @@ class SoundFX {
     });
   }
 
+  /** Plays a descending sequence when a mission fails. */
   playLose() {
     const notes = [330, 277, 220, 165];
     notes.forEach((n, i) => {
@@ -95,11 +97,13 @@ class SoundFX {
     });
   }
 
+  /** Plays a dual-tone train horn warning. */
   playTrainHorn() {
     this.playTone(220, 0.35, 'sawtooth', 0.12, 210);
     setTimeout(() => this.playTone(277, 0.4, 'sawtooth', 0.1, 265), 60);
   }
 
+  /** Starts the alternating two-tone ambulance siren loop. */
   startSiren() {
     if (this.muted || this.sirenOsc) return;
     this.ensureCtx();
@@ -126,6 +130,7 @@ class SoundFX {
     }, 260);
   }
 
+  /** Stops and disconnects the active siren oscillator. */
   stopSiren() {
     if (this.sirenInterval) {
       clearInterval(this.sirenInterval);
