@@ -1,0 +1,16 @@
+{
+  "name": "ambulance-rush",
+  "version": "1.0.0",
+  "description": "2D HTML5 Canvas emergency dispatch driving game",
+  "main": "game.js",
+  "scripts": {
+    "check": "node --check audio.js && node --check levels.js && node --check game.js"
+  },
+  "keywords": [
+    "html5-canvas",
+    "2d-game",
+    "javascript",
+    "ambulance"
+  ],
+  "license": "MIT"
+}
