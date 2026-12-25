@@ -1,5 +1,11 @@
 // Web Audio API Synthesizer for Ambulance Rush
+/**
+ * Synthesizes procedural sound effects and siren audio using the Web Audio API.
+ */
 class SoundFX {
+  /**
+   * Initializes audio context state and siren oscillator handles.
+   */
   constructor() {
     this.ctx = null;
     this.muted = false;
@@ -8,6 +14,9 @@ class SoundFX {
     this.sirenInterval = null;
   }
 
+  /**
+   * Lazily initializes and resumes the browser AudioContext on user gesture.
+   */
   ensureCtx() {
     if (!this.ctx) {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
