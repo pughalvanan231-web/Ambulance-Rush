@@ -10,6 +10,11 @@
  * @property {boolean} night - Enables dark overlay with headlight cone.
  * @property {boolean} returnToHospital - Requires returning to hospital after pickup.
  * @property {string} [tutorial] - Optional hint banner text.
+ *
+ * Coordinate System:
+ * - Origin (0, 0) is top-left of the 1000x620 canvas.
+ * - Roads, buildings, cones, hazards, and hospital zones use { x, y, w, h } rectangles.
+ * - Traffic entities use { x, y, vx, vy, min, max, color } patrol bounds.
  */
 
 window.LEVELS = [
