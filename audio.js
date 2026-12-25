@@ -59,6 +59,21 @@ class SoundFX {
     return this.muted;
   }
 
+  /** Stops active siren and suspends AudioContext when gameplay pauses. */
+  suspendAll() {
+    this.stopSiren();
+    if (this.ctx && this.ctx.state === 'running') {
+      this.ctx.suspend().catch(() => {});
+    }
+  }
+
+  /** Resumes AudioContext when gameplay resumes. */
+  resumeAll() {
+    if (!this.muted && this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  }
+
   /**
    * Plays a synthesized oscillator tone with optional frequency slide.
    * @param {number} freq - Starting frequency in Hz.
