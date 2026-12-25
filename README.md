@@ -35,3 +35,19 @@ The game features 10 handcrafted city sectors with escalating hazards:
 | `Esc` | Return to level select |
 | `Enter` | Next level / Retry on result screen |
 
+## Project Structure
+
+- `index.html` — HUD, canvas stage, and modal overlays
+- `style.css` — Dark emergency dispatch theme and responsive layout
+- `audio.js` — Web Audio API sound synthesizer (`SoundFX`)
+- `levels.js` — 10 sector definitions (`window.LEVELS`)
+- `game.js` — 2D physics, AI traffic, rendering loop, and save state
+
+## Local Development
+
+Open `index.html` directly in any modern browser, or run syntax checks with Node.js:
+
+```bash
+npm run check
+```
+
