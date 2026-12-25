@@ -968,6 +968,10 @@
     if (e.code === 'KeyM') {
       toggleMuteUI();
     }
+    if (e.code === 'Escape' && state !== 'menu') {
+      SFX.playClick();
+      showMenu();
+    }
   });
 
   window.addEventListener('keyup', (e) => {
