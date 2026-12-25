@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambulance Rush — Emergency Route Dispatch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top HUD -->
+    <header id="hud">
+      <div class="hud-left">
+        <div class="brand-badge">🚑 AMBULANCE RUSH</div>
+        <div class="hud-pill" id="hud-level">LVL 1 / 10</div>
+        <div class="hud-level-name" id="hud-level-name">Sunny Suburbs</div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-stat">
+          <span class="stat-label">TIME</span>
+          <span class="stat-value" id="hud-timer">45.0s</span>
+          <div class="bar-track"><div class="bar-fill timer-fill" id="timer-bar"></div></div>
+        </div>
+        <div class="hud-stat">
+          <span class="stat-label">INTEGRITY</span>
+          <span class="stat-value" id="hud-hp">100%</span>
+          <div class="bar-track"><div class="bar-fill hp-fill" id="hp-bar"></div></div>
+        </div>
+        <div class="hud-stat">
+          <span class="stat-label">SIREN [SPACE]</span>
+          <span class="stat-value" id="hud-siren">READY</span>
+          <div class="bar-track"><div class="bar-fill siren-fill" id="siren-bar"></div></div>
+        </div>
+        <div class="hud-stat score-stat">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hud-score">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button class="hud-btn" id="btn-sound" title="Toggle Sound">🔊</button>
+        <button class="hud-btn" id="btn-levels" title="Level Select">🗺️ Levels</button>
+        <button class="hud-btn btn-restart" id="btn-restart" title="Restart Level (R)">↻ Restart</button>
+      </div>
+    </header>
+
+    <!-- Main Single-Screen 2D Canvas Stage -->
+    <main id="stage-wrap">
+      <canvas id="game-canvas" width="1000" height="620"></canvas>
+
+      <!-- Objective Banner -->
+      <div id="objective-banner" class="hidden">
+        <span id="objective-text">Reach the Emergency Site!</span>
+      </div>
+
+      <!-- Tutorial / Hint Toast -->
+      <div id="tutorial-toast" class="hidden">
+        <div class="toast-icon">💡</div>
+        <div id="tutorial-text">Use WASD or Arrow Keys to drive.</div>
+      </div>
+
+      <!-- Title & Level Select Overlay -->
+      <div id="overlay-menu" class="overlay">
+        <div class="modal-card menu-card">
+          <div class="menu-header">
+            <div class="siren-lights">
+              <span class="light red"></span>
+              <span class="light blue"></span>
+            </div>
+            <h1>AMBULANCE RUSH</h1>
+            <p class="subtitle">Choose the fastest safe route to emergencies across 10 city sectors</p>
+          </div>
+
+          <div class="controls-strip">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> Drive</span>
+            <span><kbd>SPACE</kbd> Siren Boost (Clears Traffic)</span>
+            <span><kbd>R</kbd> Quick Restart</span>
+            <span>🖱️ Click/Hold on road to steer</span>
+          </div>
+
+          <div class="level-grid" id="level-grid"></div>
+
+          <div class="menu-footer">
+            <button class="primary-btn" id="btn-play-current">▶ Start Dispatch</button>
+            <button class="secondary-btn" id="btn-unlock-all">🔓 Unlock All 10 Levels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Win / Lose Result Overlay -->
+      <div id="overlay-result" class="overlay hidden">
+        <div class="modal-card result-card">
+          <div id="result-badge" class="result-badge win">MISSION COMPLETE</div>
+          <h2 id="result-title">Patient Rescued!</h2>
+          <div id="result-stars" class="stars-row">★★★</div>
+          <p id="result-subtitle">Fastest safe route achieved.</p>
+
+          <div class="result-stats">
+            <div class="res-box">
+              <span class="res-label">Time Left</span>
+              <span class="res-val" id="res-time">18.4s</span>
+            </div>
+            <div class="res-box">
+              <span class="res-label">Integrity</span>
+              <span class="res-val" id="res-hp">100%</span>
+            </div>
+            <div class="res-box">
+              <span class="res-label">Level Score</span>
+              <span class="res-val" id="res-score">1,450</span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button class="secondary-btn" id="btn-res-menu">🗺️ Levels</button>
+            <button class="secondary-btn" id="btn-res-retry">↻ Retry</button>
+            <button class="primary-btn" id="btn-res-next">Next Level ▶</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
