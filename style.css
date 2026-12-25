@@ -520,3 +520,9 @@ kbd {
   gap: 10px;
   margin-top: 4px;
 }
+
+button:focus-visible,
+.level-tile:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
