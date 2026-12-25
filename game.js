@@ -24,6 +24,7 @@
   // Overlays
   const overlayMenu = document.getElementById('overlay-menu');
   const levelGrid = document.getElementById('level-grid');
+  const overlayPause = document.getElementById('overlay-pause');
   const overlayResult = document.getElementById('overlay-result');
   const resultBadge = document.getElementById('result-badge');
   const resultTitle = document.getElementById('result-title');
@@ -165,6 +166,7 @@
     else raindrops = [];
 
     overlayMenu.classList.add('hidden');
+    overlayPause.classList.add('hidden');
     overlayResult.classList.add('hidden');
 
     objBanner.classList.remove('hidden');
@@ -220,9 +222,23 @@
     SFX.stopSiren();
     objBanner.classList.add('hidden');
     tutToast.classList.add('hidden');
+    overlayPause.classList.add('hidden');
     overlayResult.classList.add('hidden');
     renderLevelGrid();
     overlayMenu.classList.remove('hidden');
+  }
+
+  function togglePause() {
+    if (state === 'playing') {
+      state = 'paused';
+      SFX.suspendAll();
+      overlayPause.classList.remove('hidden');
+    } else if (state === 'paused') {
+      state = 'playing';
+      lastTime = performance.now();
+      SFX.resumeAll();
+      overlayPause.classList.add('hidden');
+    }
   }
 
   function endLevel(won, reason) {
@@ -967,6 +983,9 @@
     }
     if (e.code === 'KeyM') {
       toggleMuteUI();
+    }
+    if (e.code === 'KeyP') {
+      togglePause();
     }
     if (e.code === 'Escape' && state !== 'menu') {
       SFX.playClick();
