@@ -60,8 +60,9 @@
   }
 
   // Game State
+  // Transitions: 'menu' <-> 'playing' -> ('win' | 'lose'), and 'playing' <-> 'paused'
   let currentLevelIdx = 0;
-  let state = 'menu'; // 'menu' | 'playing' | 'win' | 'lose'
+  let state = 'menu'; // 'menu' | 'playing' | 'paused' | 'win' | 'lose'
   let level = null;
   let timeLeft = 45;
   let score = 0;
