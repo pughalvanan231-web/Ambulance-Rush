@@ -33,6 +33,14 @@ class SoundFX {
     return this.muted;
   }
 
+  /**
+   * Plays a synthesized oscillator tone with optional frequency slide.
+   * @param {number} freq - Starting frequency in Hz.
+   * @param {number} duration - Tone duration in seconds.
+   * @param {OscillatorType} [type='sine'] - Oscillator waveform type.
+   * @param {number} [volume=0.14] - Peak gain level.
+   * @param {number|null} [slideTo=null] - Optional target frequency for exponential ramp.
+   */
   playTone(freq, duration, type = 'sine', volume = 0.14, slideTo = null) {
     if (this.muted) return;
     this.ensureCtx();
@@ -56,14 +64,17 @@ class SoundFX {
     osc.stop(now + duration);
   }
 
+  /** Plays a short UI button click chirp. */
   playClick() {
     this.playTone(520, 0.06, 'triangle', 0.1, 680);
   }
 
+  /** Plays a low collision impact thud. */
   playHit() {
     this.playTone(130, 0.22, 'sawtooth', 0.18, 45);
   }
 
+  /** Plays an ascending triad for patient pickup. */
   playPickup() {
     this.playTone(523.25, 0.12, 'triangle', 0.16);
     setTimeout(() => this.playTone(659.25, 0.12, 'triangle', 0.16), 90);
