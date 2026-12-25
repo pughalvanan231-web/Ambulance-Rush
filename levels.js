@@ -1,5 +1,16 @@
 // 10 Handcrafted Levels for Ambulance Rush (1000 x 620 arena)
 // Each level emphasizes choosing the fastest safe route to emergencies.
+/**
+ * @typedef {Object} LevelConfig
+ * @property {number} id - 1-based sector number.
+ * @property {string} name - Display name of the city sector.
+ * @property {string} subtitle - Short mission briefing.
+ * @property {number} timeLimit - Golden Hour countdown in seconds.
+ * @property {'clear'|'rain'} weather - Active weather condition.
+ * @property {boolean} night - Enables dark overlay with headlight cone.
+ * @property {boolean} returnToHospital - Requires returning to hospital after pickup.
+ * @property {string} [tutorial] - Optional hint banner text.
+ */
 
 window.LEVELS = [
   // LEVEL 1: Tutorial — Structured choice between blocked shortcut and clear safe route
