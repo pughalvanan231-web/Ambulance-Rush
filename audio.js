@@ -1,4 +1,13 @@
 // Web Audio API Synthesizer for Ambulance Rush
+const AUDIO_CONSTANTS = {
+  SIREN_LOW_HZ: 620,
+  SIREN_HIGH_HZ: 880,
+  SIREN_INIT_HZ: 660,
+  SIREN_SWITCH_MS: 260,
+  WIN_NOTES: [523.25, 659.25, 783.99, 1046.5],
+  LOSE_NOTES: [330, 277, 220, 165],
+};
+
 /**
  * Synthesizes procedural sound effects and siren audio using the Web Audio API.
  */
@@ -83,16 +92,14 @@ class SoundFX {
 
   /** Plays a celebratory arpeggio on level completion. */
   playWin() {
-    const notes = [523.25, 659.25, 783.99, 1046.5];
-    notes.forEach((n, i) => {
+    AUDIO_CONSTANTS.WIN_NOTES.forEach((n, i) => {
       setTimeout(() => this.playTone(n, 0.22, 'triangle', 0.16), i * 110);
     });
   }
 
   /** Plays a descending sequence when a mission fails. */
   playLose() {
-    const notes = [330, 277, 220, 165];
-    notes.forEach((n, i) => {
+    AUDIO_CONSTANTS.LOSE_NOTES.forEach((n, i) => {
       setTimeout(() => this.playTone(n, 0.24, 'sawtooth', 0.12), i * 130);
     });
   }
@@ -112,7 +119,7 @@ class SoundFX {
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
     osc.type = 'triangle';
-    osc.frequency.value = 660;
+    osc.frequency.value = AUDIO_CONSTANTS.SIREN_INIT_HZ;
     gain.gain.value = 0.08;
 
     osc.connect(gain);
@@ -126,8 +133,9 @@ class SoundFX {
     this.sirenInterval = setInterval(() => {
       if (!this.sirenOsc || !this.ctx) return;
       high = !high;
-      this.sirenOsc.frequency.setTargetAtTime(high ? 880 : 620, this.ctx.currentTime, 0.08);
-    }, 260);
+      const targetHz = high ? AUDIO_CONSTANTS.SIREN_HIGH_HZ : AUDIO_CONSTANTS.SIREN_LOW_HZ;
+      this.sirenOsc.frequency.setTargetAtTime(targetHz, this.ctx.currentTime, 0.08);
+    }, AUDIO_CONSTANTS.SIREN_SWITCH_MS);
   }
 
   /** Stops and disconnects the active siren oscillator. */
