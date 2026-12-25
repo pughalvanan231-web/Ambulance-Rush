@@ -8,6 +8,8 @@ const AUDIO_CONSTANTS = {
   LOSE_NOTES: [330, 277, 220, 165],
 };
 
+const MUTE_STORAGE_KEY = 'ambulance_rush_muted_v1';
+
 /**
  * Synthesizes procedural sound effects and siren audio using the Web Audio API.
  */
@@ -17,10 +19,22 @@ class SoundFX {
    */
   constructor() {
     this.ctx = null;
-    this.muted = false;
+    this.muted = this.loadMuteState();
     this.sirenOsc = null;
     this.sirenGain = null;
     this.sirenInterval = null;
+  }
+
+  /**
+   * Loads the saved mute preference from localStorage.
+   * @returns {boolean}
+   */
+  loadMuteState() {
+    try {
+      return localStorage.getItem(MUTE_STORAGE_KEY) === 'true';
+    } catch (_) {
+      return false;
+    }
   }
 
   /**
@@ -38,6 +52,9 @@ class SoundFX {
 
   toggleMute() {
     this.muted = !this.muted;
+    try {
+      localStorage.setItem(MUTE_STORAGE_KEY, String(this.muted));
+    } catch (_) {}
     if (this.muted) this.stopSiren();
     return this.muted;
   }
