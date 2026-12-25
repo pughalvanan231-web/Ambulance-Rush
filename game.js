@@ -36,14 +36,21 @@
 
   // Save Data
   const STORAGE_KEY = 'ambulance_rush_save_v1';
+
+  function createDefaultSave() {
+    return { unlocked: 1, stars: {}, bestTimes: {}, totalScore: 0 };
+  }
+
   let saveData = loadSave();
 
   function loadSave() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        return { ...createDefaultSave(), ...JSON.parse(raw) };
+      }
     } catch (_) {}
-    return { unlocked: 1, stars: {}, totalScore: 0 };
+    return createDefaultSave();
   }
 
   function persistSave() {
