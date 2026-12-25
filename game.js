@@ -203,10 +203,12 @@
       tile.className = 'level-tile' + (unlocked ? '' : ' locked') + (idx === currentLevelIdx ? ' active' : '');
       const st = saveData.stars[lvl.id] || 0;
       const starStr = st > 0 ? '★'.repeat(st) + '☆'.repeat(3 - st) : '☆☆☆';
+      const bestTime = saveData.bestTimes && saveData.bestTimes[lvl.id];
+      const timeLabel = bestTime ? ` • ${bestTime.toFixed(1)}s` : '';
       tile.innerHTML = `
         <span class="tile-num">LEVEL ${lvl.id}</span>
         <span class="tile-name">${lvl.name}</span>
-        <span class="tile-stars">${unlocked ? starStr : '🔒'}</span>
+        <span class="tile-stars">${unlocked ? starStr + timeLabel : '🔒'}</span>
       `;
       if (unlocked) {
         tile.addEventListener('click', () => {
