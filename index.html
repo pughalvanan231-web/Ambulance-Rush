@@ -64,14 +64,14 @@
       </div>
 
       <!-- Title & Level Select Overlay -->
-      <div id="overlay-menu" class="overlay">
+      <div id="overlay-menu" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menu-title">
         <div class="modal-card menu-card">
           <div class="menu-header">
-            <div class="siren-lights">
+            <div class="siren-lights" aria-hidden="true">
               <span class="light red"></span>
               <span class="light blue"></span>
             </div>
-            <h1>AMBULANCE RUSH</h1>
+            <h1 id="menu-title">AMBULANCE RUSH</h1>
             <p class="subtitle">Choose the fastest safe route to emergencies across 10 city sectors</p>
           </div>
 
@@ -92,7 +92,7 @@
       </div>
 
       <!-- Win / Lose Result Overlay -->
-      <div id="overlay-result" class="overlay hidden">
+      <div id="overlay-result" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
         <div class="modal-card result-card">
           <div id="result-badge" class="result-badge win">MISSION COMPLETE</div>
           <h2 id="result-title">Patient Rescued!</h2>
