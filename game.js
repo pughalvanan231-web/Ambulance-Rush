@@ -949,6 +949,13 @@
   }
 
   // Event Listeners
+  const btnSound = document.getElementById('btn-sound');
+
+  function toggleMuteUI() {
+    const muted = SFX.toggleMute();
+    btnSound.textContent = muted ? '🔇' : '🔊';
+  }
+
   window.addEventListener('keydown', (e) => {
     keys[e.code] = true;
     if (e.code === 'Space') {
@@ -957,6 +964,9 @@
     }
     if (e.code === 'KeyR' && state !== 'menu') {
       startLevel(currentLevelIdx);
+    }
+    if (e.code === 'KeyM') {
+      toggleMuteUI();
     }
   });
 
@@ -980,10 +990,7 @@
   canvas.addEventListener('touchend', () => { pointerActive = false; });
 
   // Buttons
-  document.getElementById('btn-sound').addEventListener('click', (e) => {
-    const muted = SFX.toggleMute();
-    e.currentTarget.textContent = muted ? '🔇' : '🔊';
-  });
+  btnSound.addEventListener('click', toggleMuteUI);
 
   document.getElementById('btn-levels').addEventListener('click', () => {
     SFX.playClick();
