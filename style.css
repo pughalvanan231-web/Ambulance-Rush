@@ -368,6 +368,7 @@ kbd {
   transform: translateY(-2px);
   border-color: #38bdf8;
   background: #273549;
+  box-shadow: 0 6px 14px rgba(56, 189, 248, 0.16);
 }
 
 .level-tile.active {
