@@ -23,3 +23,15 @@ The game features 10 handcrafted city sectors with escalating hazards:
 9. **Critical Return** — Pickup and return to hospital bay
 10. **Code Red Finale** — Full-city emergency dispatch
 
+## Keyboard Shortcuts
+
+| Key | Action |
+| --- | --- |
+| `W` `A` `S` `D` / Arrow Keys | Drive ambulance |
+| `Space` | Activate Siren Boost |
+| `P` | Pause / Resume dispatch |
+| `R` | Restart current sector |
+| `M` | Toggle sound mute |
+| `Esc` | Return to level select |
+| `Enter` | Next level / Retry on result screen |
+
