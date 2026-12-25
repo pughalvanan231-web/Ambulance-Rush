@@ -24,6 +24,7 @@
   // Overlays
   const overlayMenu = document.getElementById('overlay-menu');
   const levelGrid = document.getElementById('level-grid');
+  const menuCareerScore = document.getElementById('menu-career-score');
   const overlayPause = document.getElementById('overlay-pause');
   const overlayResult = document.getElementById('overlay-result');
   const resultBadge = document.getElementById('result-badge');
@@ -224,6 +225,9 @@
     tutToast.classList.add('hidden');
     overlayPause.classList.add('hidden');
     overlayResult.classList.add('hidden');
+    if (menuCareerScore) {
+      menuCareerScore.textContent = `Best Career Score: ${(saveData.totalScore || 0).toLocaleString()}`;
+    }
     renderLevelGrid();
     overlayMenu.classList.remove('hidden');
   }
@@ -258,6 +262,8 @@
       if (timeLeft >= level.timeLimit * 0.48 && player.hp >= 85) stars = 3;
 
       saveData.stars[level.id] = Math.max(saveData.stars[level.id] || 0, stars);
+      const prevBest = saveData.bestTimes[level.id];
+      saveData.bestTimes[level.id] = prevBest ? Math.min(prevBest, elapsed) : elapsed;
       if (level.id >= saveData.unlocked && level.id < LEVELS.length) {
         saveData.unlocked = level.id + 1;
       }
